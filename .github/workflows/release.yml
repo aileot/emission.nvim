@@ -1,22 +1,26 @@
 name: Release
 on:
-  workflow_run:
-    workflows:
-      - Test
-    types:
-      - completed
+  push:
     branches:
       - main
+permissions:
+  contents: read
 jobs:
+  test:
+    uses: $/.github/workflows/test.yml
   vimdoc:
+    needs: test
     runs-on: ubuntu-22.04
-    if: ${{ github.ref == 'refs/heads/main' && github.event.workflow_run.conclusion == 'success' }}
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      # This job pushes the generated vimdoc back to main, so it has to keep
+      # the checkout credentials; no artifacts are uploaded from it.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1 # zizmor: ignore[artipacked]
+        with:
+          persist-credentials: true
       - name: Generate vimdoc
-        uses: kdheepak/panvimdoc@v4.0.1
+        uses: kdheepak/panvimdoc@d5aa723b69582b89ff16d86e2e93e735e1ae4ad5 # v6.1.0
         with:
           vimdoc: emission
           version: "Neovim >= 0.10.2"
@@ -25,10 +29,9 @@ jobs:
           dedupsubheadings: false # Add heading to subheading anchor links to ensure that subheadings are unique
           docmapping: true # Use h4 headers as mapping docs
       - name: PR new vimdoc
-        uses: stefanzweifel/git-auto-commit-action@v5
+        uses: stefanzweifel/git-auto-commit-action@d0b01107b5db882071f96de5dd4b54961ea93f4c # v7.2.1
         with:
           commit_message: "docs(vimdoc): auto generate"
-          branch: ${{ github.head_ref }}
   release-pr:
     needs: vimdoc
     runs-on: ubuntu-22.04
@@ -37,7 +40,7 @@ jobs:
       issues: write
       pull-requests: write
     steps:
-      - uses: googleapis/release-please-action@v4
+      - uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           config-file: .github/release-please/config.json
