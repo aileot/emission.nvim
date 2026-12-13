@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.0](https://github.com/aileot/ephemeral-diff.nvim/compare/v1.2.0...v1.3.0) (2026-12-13)
+
+
+### Features
+
+* rename emission.nvim to ephemeral-diff.nvim ([#50](https://github.com/aileot/ephemeral-diff.nvim/issues/50)) ([2ae8248](https://github.com/aileot/ephemeral-diff.nvim/commit/2ae8248080ff8fb60e5b0bbcd8c5f4ac70287986))
+
 ## [1.2.0](https://github.com/aileot/emission.nvim/compare/v1.1.2...v1.2.0) (2025-02-02)
 
 
