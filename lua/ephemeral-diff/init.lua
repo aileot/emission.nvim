@@ -354,7 +354,7 @@ end
 --- Initialize ephemeral-diff.
 --- Your options are always merged into the default config, not the
 --- current config.
----@param opts? ephemeral-diff.Config
+---@param opts? EphemeralDiff.Config
 local function setup(opts)
   local opts0 = (opts or {})
   config.merge(opts0)
@@ -370,7 +370,7 @@ local function setup(opts)
 end
 
 --- Reset current config to the last config determined by `ephemeral-diff.setup()`.
----@return ephemeral-diff.Config
+---@return EphemeralDiff.Config
 local function reset()
   return config.reset()
 end

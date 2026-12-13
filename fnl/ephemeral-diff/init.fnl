@@ -419,7 +419,7 @@
 --- Initialize ephemeral-diff.
 --- Your options are always merged into the default config, not the
 --- current config.
----@param opts? ephemeral-diff.Config")
+---@param opts? EphemeralDiff.Config")
 
 (fn setup [opts]
   (let [opts (or opts {})]
@@ -442,7 +442,7 @@
 ;; `config.reset` which internaly correlates with `config.merge`.
 (lua "
 --- Reset current config to the last config determined by `ephemeral-diff.setup()`.
----@return ephemeral-diff.Config")
+---@return EphemeralDiff.Config")
 
 (fn reset []
   (config.reset))
