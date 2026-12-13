@@ -5,6 +5,7 @@ tmp-*
 .test-deps/
 *.spec
 
+!lua/ephemeral-diff/*.lua
 !lua/emission/*.lua
 lua/*.lua
 test/context/.*/

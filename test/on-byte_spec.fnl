@@ -1,7 +1,7 @@
 (import-macros {: before-each : after-each : describe* : it*}
                :test.helper.busted-macros)
 
-(local emission (require :emission))
+(local ephemeral_diff (require :ephemeral-diff))
 
 (fn feedkeys! [keys ?flags ?escape]
   "A wrapper of `nvim_feedkeys. Any mappings are ignored by default."
@@ -32,7 +32,7 @@
 
 (describe* "the helper `each-scenario`"
   (before-each (fn []
-                 (emission.setup)
+                 (ephemeral_diff.setup)
                  (vim.cmd.new)))
   (after-each (fn []
                 (vim.cmd :q!)))
@@ -43,7 +43,7 @@
 
 (describe* "on-byte does not cause error"
   (before-each (fn []
-                 (emission.setup)
+                 (ephemeral_diff.setup)
                  (vim.cmd.new)))
   (after-each (fn []
                 (vim.cmd :q!)))

@@ -1,12 +1,12 @@
 ;; REF: fidget/logger.lua
 
-(local plugin-name :emission)
+(local plugin-name :ephemeral-diff)
 
-(local debug-config {:enabled (or vim.env.EMISSION_DEBUG false)
-                     :level (-> (or vim.env.EMISSION_DEBUG_LEVEL
+(local debug-config {:enabled (or vim.env.EPHEMERAL_DIFF_DEBUG false)
+                     :level (-> (or vim.env.EPHEMERAL_DIFF_DEBUG_LEVEL
                                     vim.log.levels.DEBUG)
                                 (tonumber))
-                     :short_path (not= :0 vim.env.EMISSION_DEBUG_SHORT_PATH)
+                     :short_path (not= :0 vim.env.EPHEMERAL_DIFF_DEBUG_SHORT_PATH)
                      :notifier vim.notify})
 
 (fn set-debug-config! [opts]
