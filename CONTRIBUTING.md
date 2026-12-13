@@ -70,7 +70,7 @@ however, some files are written in Lua under `fnl/`:
 
 ```tree
 fnl/
-└── emission/
+└── ephemeral-diff/
     └── config.lua
 ```
 

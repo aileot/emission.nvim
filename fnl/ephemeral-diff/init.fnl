@@ -1,19 +1,19 @@
-(local {: Stack} (require :emission.utils.stack))
-(local {: set-debug-config! : trace! : debug!} (require :emission.utils.logger))
+(local {: Stack} (require :ephemeral-diff.utils.stack))
+(local {: set-debug-config! : trace! : debug!} (require :ephemeral-diff.utils.logger))
 
-(local config (require :emission.config))
+(local config (require :ephemeral-diff.config))
 
 (local cache {:config (setmetatable {}
                         {:__index (fn [_t k]
                                     (. config._config k))
                          :__newindex (fn []
                                        (error "No new entry is allowed"))})
-              :namespace (vim.api.nvim_create_namespace :emission)
+              :namespace (vim.api.nvim_create_namespace :ephemeral-diff)
               :buf->pending-highlights (setmetatable {}
                                          {:__index (fn [t k]
                                                      (tset t k (Stack.new))
                                                      (rawget t k))})
-              :hl-group {:added :EmissionAdded :removed :EmissionRemoved}
+              :hl-group {:added :EphemeralDiffAdded :removed :EphemeralDiffRemoved}
               :last-editing-position [0 0]
               :buf->detach? {}
               :last-recache-time 0
@@ -56,7 +56,7 @@
       (vim.cmd "silent! . foldopen!"))))
 
 (fn clear-highlights! [buf]
-  "Immediately clear all the emission highlights in `buf`.
+  "Immediately clear all the ephemeral-diff highlights in `buf`.
 @param buf number"
   (vim.api.nvim_buf_clear_namespace buf cache.namespace 0 -1)
   (debug! "cleared highlights" buf))
@@ -96,7 +96,7 @@
         (vim.defer_fn cache.config.highlight.delay))))
 
 (fn dismiss-deprecated-highlight! [buf [start-row0 start-col0]]
-  "Immediately dismiss emission highlights set at the same position.
+  "Immediately dismiss ephemeral-diff highlights set at the same position.
   @param buf number
   @param [start-row0 start-col0] number[]"
   (match cache.last-editing-position
@@ -113,7 +113,7 @@
   (set cache.last-editing-position [start-row0 start-col0]))
 
 (fn dismiss-deprecated-highlights! [buf [start-row0 start-col0]]
-  "Immediately dismiss emission highlights at the same position.
+  "Immediately dismiss ephemeral-diff highlights at the same position.
   @param buf number
   @param [start-row0 start-col0] number[]"
   ;; TODO: (Low priority) Iterate over the changes considering the option
@@ -392,20 +392,20 @@
   (tset cache.buf->detach? buf true))
 
 (fn create-autocmds! []
-  "Create Emission autocmds."
-  (let [group (vim.api.nvim_create_augroup :Emission {})
+  "Create EphemeralDiff autocmds."
+  (let [group (vim.api.nvim_create_augroup :EphemeralDiff {})
         extra-events cache.config.on_events]
     (each [_ event (ipairs cache.config.highlight.additional_recache_events)]
       (vim.api.nvim_create_autocmd event
-        {:desc "Emission: recache texts to be deleted"
+        {:desc "EphemeralDiff: recache texts to be deleted"
          : group
          :callback #(cache-old-texts $.buf)}))
     (vim.api.nvim_create_autocmd :BufEnter
-      {:desc "Emission: register buf to be attached"
+      {:desc "EphemeralDiff: register buf to be attached"
        : group
        :callback #(request-to-attach-buf! $.buf)})
     (vim.api.nvim_create_autocmd :BufLeave
-      {:desc "Emission: register buf to be detached"
+      {:desc "EphemeralDiff: register buf to be detached"
        : group
        :callback #(request-to-detach-buf! $.buf)})
     (each [event opt-list (pairs extra-events)]
@@ -416,10 +416,10 @@
         (vim.api.nvim_create_autocmd event opts)))))
 
 (lua "
---- Initialize emission.
+--- Initialize ephemeral-diff.
 --- Your options are always merged into the default config, not the
 --- current config.
----@param opts? emission.Config")
+---@param opts? ephemeral-diff.Config")
 
 (fn setup [opts]
   (let [opts (or opts {})]
@@ -431,6 +431,9 @@
     ;; id, `vim.api.nvim_get_hl` is additionally required.
     (vim.api.nvim_set_hl 0 cache.hl-group.added cache.config.added.hl_map)
     (vim.api.nvim_set_hl 0 cache.hl-group.removed cache.config.removed.hl_map)
+    ;; Deprecated aliases for the pre-rename highlight groups; removed in 2.0.0.
+    (vim.api.nvim_set_hl 0 :EmissionAdded {:link cache.hl-group.added})
+    (vim.api.nvim_set_hl 0 :EmissionRemoved {:link cache.hl-group.removed})
     (create-autocmds!)
     (request-to-attach-buf! (vim.api.nvim_get_current_buf))
     nil))
@@ -438,8 +441,8 @@
 ;; NOTE: For end-users, the documentation is slightly different from
 ;; `config.reset` which internaly correlates with `config.merge`.
 (lua "
---- Reset current config to the last config determined by `emission.setup()`.
----@return emission.Config")
+--- Reset current config to the last config determined by `ephemeral-diff.setup()`.
+---@return ephemeral-diff.Config")
 
 (fn reset []
   (config.reset))

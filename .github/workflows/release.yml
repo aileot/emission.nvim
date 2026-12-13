@@ -22,7 +22,7 @@ jobs:
       - name: Generate vimdoc
         uses: kdheepak/panvimdoc@d5aa723b69582b89ff16d86e2e93e735e1ae4ad5 # v6.1.0
         with:
-          vimdoc: emission
+          vimdoc: ephemeral-diff
           version: "Neovim >= 0.10.2"
           demojify: true
           treesitter: true

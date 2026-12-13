@@ -7,7 +7,7 @@
   "packages": {
     ".": {
       "release-type": "simple",
-      "package-name": "emission.nvim",
+      "package-name": "ephemeral-diff.nvim",
       "include-component-in-tag": false
     }
   }
