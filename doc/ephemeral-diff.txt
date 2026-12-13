@@ -1,17 +1,18 @@
-*ephemeral-diff.txt*        For Neovim >= 0.10.2       Last change: 2025 February 16
+*ephemeral-diff.txt*
+                         For Neovim >= 0.10.2    Last change: 2026 December 13
 
 ==============================================================================
-Table of Contents                                 *ephemeral-diff-table-of-contents*
+Table of Contents                           *ephemeral-diff-table-of-contents*
 
-  - Features                                               |ephemeral-diff-features|
-  - Requirements                                       |ephemeral-diff-requirements|
-  - Installation                                       |ephemeral-diff-installation|
-  - Setup                                                     |ephemeral-diff-setup|
-  - Highlights                                           |ephemeral-diff-highlights|
-  - Related Projects                               |ephemeral-diff-related-projects|
+  - Features                                         |ephemeral-diff-features|
+  - Requirements                                 |ephemeral-diff-requirements|
+  - Installation                                 |ephemeral-diff-installation|
+  - Setup                                               |ephemeral-diff-setup|
+  - Highlights                                     |ephemeral-diff-highlights|
+  - Related Projects                         |ephemeral-diff-related-projects|
 
 
-FEATURES                                                   *ephemeral-diff-features*
+FEATURES                                             *ephemeral-diff-features*
 
 - Highlights for **added** texts.
 - Highlights for **removed** texts like afterimage.
@@ -22,8 +23,8 @@ The differences from
 highlight-undo.nvim ~
 
 Since the commit, highlight-undo.nvim has discarded the previous highlight
-occasions limited to undo/redo, and highlight any text changes as ephemeral-diff.nvim
-does. Now, the differences are only
+occasions limited to undo/redo, and highlight any text changes as
+ephemeral-diff.nvim does. Now, the differences are only
 
 - Tested
 - Provided options
@@ -35,12 +36,12 @@ does. Now, the differences are only
         - …
 
 
-REQUIREMENTS                                           *ephemeral-diff-requirements*
+REQUIREMENTS                                     *ephemeral-diff-requirements*
 
 - Neovim >= 0.10.2
 
 
-INSTALLATION                                           *ephemeral-diff-installation*
+INSTALLATION                                     *ephemeral-diff-installation*
 
 Install the plugin with your favorite plugin-manger.
 
@@ -55,7 +56,7 @@ With folke/lazy.nvim <https://github.com/folke/lazy.nvim>,
 <
 
 
-SETUP                                                         *ephemeral-diff-setup*
+SETUP                                                   *ephemeral-diff-setup*
 
 Just set up the plugin as follows:
 
@@ -63,10 +64,10 @@ Just set up the plugin as follows:
     require("ephemeral-diff").setup()
 <
 
-NOTE: `require("emission")` is a deprecated alias scheduled for removal in
-2.0.0; the pre-rename `EmissionAdded`/`EmissionRemoved` highlight groups are
-linked to their replacements until then.
 
+  NOTE: `require("emission")` is a deprecated alias scheduled for removal in
+  2.0.0; the pre-rename `EmissionAdded`/`EmissionRemoved` highlight groups are
+  linked to their replacements until then.
 The default settings:
 
 >lua
@@ -185,7 +186,7 @@ execution.
       end
       return true
     end
-    
+
     require("ephemeral-diff").setup({
       -- Set other options...
       added = {
@@ -203,15 +204,16 @@ execution.
 
 MODIFY OPTIONS ON AUTOCMD EVENTS ~
 
-EphemeralDiff provides an helper interface `on_events` to manage ephemeral-diff options on
-autocmd events.
+EphemeralDiff provides an helper interface `on_events` to manage ephemeral-diff
+options on autocmd events.
 
-For the purpose, there are the functions `require("ephemeral-diff").override({})` and
-`require("ephemeral-diff").reset()` are provided, since `require("ephemeral-diff").setup()`
-is always merged with the default config.
+For the purpose, there are the functions
+`require("ephemeral-diff").override({})` and
+`require("ephemeral-diff").reset()` are provided, since
+`require("ephemeral-diff").setup()` is always merged with the default config.
 
 
-on_events                                                 *ephemeral-diff-on_events*
+on_events                                           *ephemeral-diff-on_events*
 
 >lua
     require("ephemeral-diff").setup({
@@ -251,10 +253,10 @@ on_events                                                 *ephemeral-diff-on_eve
 <
 
 
-HIGHLIGHTS                                               *ephemeral-diff-highlights*
+HIGHLIGHTS                                         *ephemeral-diff-highlights*
 
 
-HL-EMISSIONADDED ~
+HL-EPHEMERALDIFFADDED ~
 
 The highlight group used to highlight added texts. As you can see in the
 |ephemeral-diff-setup| snippet above, you can override the highlight using
@@ -263,7 +265,7 @@ The highlight group used to highlight added texts. As you can see in the
 colorscheme.
 
 
-HL-EMISSIONREMOVED ~
+HL-EPHEMERALDIFFREMOVED ~
 
 The highlight group used to highlight removed texts. As you can see in the
 |ephemeral-diff-setup| snippet above, you can override the highlight using
@@ -272,7 +274,7 @@ The highlight group used to highlight removed texts. As you can see in the
 colorscheme.
 
 
-RELATED PROJECTS                                   *ephemeral-diff-related-projects*
+RELATED PROJECTS                             *ephemeral-diff-related-projects*
 
 - tzachar/highlight-undo.nvim <https://github.com/tzachar/highlight-undo.nvim>
     highlights texts added by pre-registered mappings.
