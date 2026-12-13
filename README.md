@@ -161,7 +161,7 @@ require("ephemeral-diff").setup({
     },
     min_byte = 2, -- minimum bytes to highlight texts
     min_row_offset = 0, -- minimum row offset to highlight texts
-    ---@param ctx ephemeral-diff.Filter.Context
+    ---@param ctx EphemeralDiff.Filter.Context
     ---@return boolean Return false or nil to ignore; otherwise, highlight
     --- added texts.
     filter = function(ctx)
@@ -186,7 +186,7 @@ require("ephemeral-diff").setup({
     },
     min_byte = 2, -- minimum bytes to highlight texts
     min_row_offset = 0, -- minimum row offset to highlight texts
-    ---@param ctx ephemeral-diff.Filter.Context
+    ---@param ctx EphemeralDiff.Filter.Context
     ---@return boolean Return false or nil to ignore; otherwise, highlight
     --- removed texts.
     filter = function(ctx)

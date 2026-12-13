@@ -6,15 +6,15 @@ local M = {
 }
 local last_config
 
----@class ephemeral-diff.Filter.Context
+---@class EphemeralDiff.Filter.Context
 ---@field buf integer
 
 ---@alias HlMap table<string,any> options for the 3rd arg of `nvim_set_hl()`
 
----@class ephemeral-diff.Config
+---@class EphemeralDiff.Config
 local default_config = {
   debug = logger["debug-config"],
-  ---@class ephemeral-diff.Config.Attach
+  ---@class EphemeralDiff.Config.Attach
   attach = {
     delay = 150,
     ---@type string[]
@@ -22,7 +22,7 @@ local default_config = {
     ---@type string[]
     excluded_buftypes = { "help", "nofile", "terminal", "prompt" },
   },
-  ---@class ephemeral-diff.Config.Highlight
+  ---@class EphemeralDiff.Config.Highlight
   highlight = {
     duration = 300,
     ---@deprecated Use {added,removed}.min_byte instead
@@ -35,7 +35,7 @@ local default_config = {
     additional_recache_events = { "InsertLeave" },
     delay = 10,
   },
-  ---@class ephemeral-diff.Config.Added
+  ---@class EphemeralDiff.Config.Added
   added = {
     -- Set it to false to disable highlights on added texts regardless of the
     -- other filter options.
@@ -45,7 +45,7 @@ local default_config = {
     hl_map = { default = true, bold = true, fg = "#dcd7ba", bg = "#2d4f67" },
     min_byte = 2,
     min_row_offset = 0,
-    ---@param ctx ephemeral-diff.Filter.Context
+    ---@param ctx EphemeralDiff.Filter.Context
     ---@return boolean Return false or nil to ignore; otherwise, highlight
     --- added texts.
     filter = function(ctx)
@@ -53,7 +53,7 @@ local default_config = {
       return true
     end,
   },
-  ---@class ephemeral-diff.Config.Removed
+  ---@class EphemeralDiff.Config.Removed
   removed = {
     -- Set it to false to disable highlights on removed texts regardless of
     -- the other filter options.
@@ -63,7 +63,7 @@ local default_config = {
     hl_map = { default = true, bold = true, fg = "#dcd7ba", bg = "#672d2d" },
     min_byte = 2,
     min_row_offset = 0,
-    ---@param ctx ephemeral-diff.Filter.Context
+    ---@param ctx EphemeralDiff.Filter.Context
     ---@return boolean Return false or nil to ignore; otherwise, highlight
     --- removed texts.
     filter = function(ctx)
@@ -73,9 +73,9 @@ local default_config = {
   },
   ---@alias AutocmdEvent string|string[] the 1st arg of `nvim_create_autocmd()
   ---@alias AutocmdOpts table the 2nd arg of `nvim_create_autocmd()`
-  ---@alias ephemeral-diff.Config.OnEvents table<AutocmdEvent,AutocmdOpts[]>
+  ---@alias EphemeralDiff.Config.OnEvents table<AutocmdEvent,AutocmdOpts[]>
   --- A option to help create autocmds dedicated to ephemeral-diff.
-  ---@type ephemeral-diff.Config.OnEvents
+  ---@type EphemeralDiff.Config.OnEvents
   on_events = {},
 }
 
@@ -84,8 +84,8 @@ last_config = M._config
 
 --- Make sure to override table config, which does not make sense to be
 --- merged.
----@param opts ephemeral-diff.Config
----@return ephemeral-diff.Config
+---@param opts EphemeralDiff.Config
+---@return EphemeralDiff.Config
 local function override_table_opts(opts)
   if opts.added and opts.added.hl_map then
     M._config.added.hl_map = opts.added.hl_map
@@ -97,8 +97,8 @@ local function override_table_opts(opts)
 end
 
 --- Merge given `opts` into default config.
----@param opts? ephemeral-diff.Config
----@return ephemeral-diff.Config
+---@param opts? EphemeralDiff.Config
+---@return EphemeralDiff.Config
 M.merge = function(opts)
   opts = opts or {}
   if opts.highlight and opts.highlight.min_byte then
@@ -124,8 +124,8 @@ M.merge = function(opts)
 end
 
 --- Override current config with given `opts`.
----@param opts ephemeral-diff.Config
----@return ephemeral-diff.Config
+---@param opts EphemeralDiff.Config
+---@return EphemeralDiff.Config
 M.override = function(opts)
   M._config = vim.tbl_deep_extend("keep", opts or {}, M._config)
   M._config = override_table_opts(opts)
@@ -133,7 +133,7 @@ M.override = function(opts)
 end
 
 --- Reset current config to the last config determined by .merge().
----@return ephemeral-diff.Config
+---@return EphemeralDiff.Config
 M.reset = function()
   M._config = last_config
   return M._config
